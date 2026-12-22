@@ -1,3 +1,4 @@
+import os
 from launch import LaunchDescription
 from launch_ros.actions import Node
 
@@ -19,7 +20,7 @@ def generate_launch_description():
                 'camera_frame_id': 'usb_cam',
                 'av_device_format': 'YUV422P',
                 'camera_name': 'narrow_stereo',
-                'camera_info_url': 'file://$(env HOME)/.ros/camera_info/camera_info.yaml',
+                'camera_info_url': 'file://' + os.path.expanduser('~/.ros/camera_info/camera_info.yaml'),
             }]
         ),
         Node(
@@ -31,7 +32,7 @@ def generate_launch_description():
                 'img_base_topic': '/camera/image_raw',
                 'info_topic': '/camera/camera_info',
                 'img_transport': 'raw',
-                'circle_diameter': 0.05,
+                'circle_diameter': 0.054,  # outer black-ring diameter (m) of printed A4 marker
                 'id_bits': 4,
                 'id_samples': 720,
                 'hamming_dist': 1,
@@ -50,11 +51,4 @@ def generate_launch_description():
             output='screen',
             remappings=[('image', '/whycode_node/processed_image')],
         ),
-
-        Node(
-            package='crsf_ros2',
-            executable='crsf_ros',
-            name='crsf_ros',
-            output='screen'
-        )
     ])

@@ -3,7 +3,7 @@
 <package format="3">
   <name>swift_pico_hw</name>
   <version>0.0.0</version>
-  <description>Hardware package for the Swift Pico drone: arm node, camera test and task 4b launch files</description>
+  <description>Hardware package for the Swift Pico drone: arm node, camera test, task 5b launch file and PID/LQR controller boilerplates</description>
   <maintainer email="drone@e-yantra.org">eyantra_drone_team</maintainer>
   <license>TODO: License declaration</license>
 
@@ -15,12 +15,19 @@
   <depend>image_transport</depend>
   <depend>libopencv-dev</depend>
   <depend>sensor_msgs</depend>
+  <depend>std_msgs</depend>
+  <depend>controller_msg</depend>
+  <depend>error_msg</depend>
+  <depend>whycode_interfaces</depend>
+  <depend>eigen</depend>
 
   <exec_depend>ros2launch</exec_depend>
   <exec_depend>usb_cam</exec_depend>
   <exec_depend>whycode</exec_depend>
   <exec_depend>image_view</exec_depend>
   <exec_depend>crsf_ros2</exec_depend>
+  <exec_depend>pid_tune</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
 
   <test_depend>ament_lint_auto</test_depend>
   <test_depend>ament_lint_common</test_depend>
